@@ -1,0 +1,13 @@
+/* 「夜 · 四章」系列公共样式 */
+html, body { margin: 0; height: 100%; background: #050807; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; }
+canvas { width: min(100vw, 75vh) !important; height: auto !important; aspect-ratio: 3 / 4; touch-action: none; }
+#snd, #nav {
+  position: fixed; top: 12px; font: 13px/1 Menlo, monospace; color: #d9c79a;
+  background: rgba(10, 16, 18, 0.6); border: 1px solid rgba(217, 199, 154, 0.35);
+  border-radius: 14px; padding: 7px 12px; cursor: pointer; z-index: 2; text-decoration: none;
+}
+#snd { left: 14px; }
+#nav { right: 14px; }
+#rec { position: fixed; top: 48px; right: 16px; font: 13px/1 Menlo, monospace; color: #ff5a4f; display: none; }
+#tip { position: fixed; bottom: 12px; right: 16px; font: 12px/1.6 Menlo, monospace; color: #6f8a80; text-align: right; }
