@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>萤 · fireflies</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #050c0b; overflow: hidden; }
+    body { display: flex; align-items: center; justify-content: center; }
+    canvas { width: min(100vw, 75vh) !important; height: auto !important; aspect-ratio: 3 / 4; touch-action: none; }
+    #rec { position: fixed; top: 14px; right: 16px; font: 13px/1 Menlo, monospace;
+           color: #ff5a4f; display: none; }
+    #tip { position: fixed; bottom: 12px; right: 16px; font: 12px/1.6 Menlo, monospace;
+           color: #6f8a80; text-align: right; }
+  </style>
+</head>
+<body>
+  <div id="rec">● REC</div>
+  <div id="tip">移动鼠标 / 手指滑动 拨动芦苇 · 点击 放飞萤火</div>
+  <script src="p5.min.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
