@@ -10,14 +10,19 @@
     canvas { width: min(100vw, 75vh) !important; height: auto !important; aspect-ratio: 3 / 4; touch-action: none; }
     #rec { position: fixed; top: 14px; right: 16px; font: 13px/1 Menlo, monospace;
            color: #ff5a4f; display: none; }
+    #snd { position: fixed; top: 12px; left: 14px; font: 13px/1 Menlo, monospace; color: #d9c79a;
+           background: rgba(10, 24, 21, 0.6); border: 1px solid rgba(217, 199, 154, 0.35);
+           border-radius: 14px; padding: 7px 12px; cursor: pointer; z-index: 2; }
     #tip { position: fixed; bottom: 12px; right: 16px; font: 12px/1.6 Menlo, monospace;
            color: #6f8a80; text-align: right; }
   </style>
 </head>
 <body>
+  <button id="snd" onclick="Ambient.toggle()">♪ 点击开启声音</button>
   <div id="rec">● REC</div>
   <div id="tip">移动鼠标 / 手指滑动 拨动芦苇 · 点击 放飞萤火</div>
   <script src="p5.min.js"></script>
+  <script src="audio.js"></script>
   <script src="sketch.js"></script>
 </body>
 </html>

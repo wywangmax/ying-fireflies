@@ -48,6 +48,7 @@ function draw() {
   t += min(deltaTime, 50) / 1000;
   const mv = (mouseX - pmouseX);
   windSmooth = lerp(windSmooth, constrain(mv * 0.02, -1, 1), 0.05);
+  if (frameCount % 6 === 0) Ambient.setWind(abs(windSmooth) * 3);
 
   image(bgG, 0, 0);
 
@@ -309,10 +310,12 @@ function drawType() {
 }
 
 // ================= 交互 =================
-function mousePressed() {
+function mousePressed(e) {
+  if (e && e.target && e.target.tagName !== "CANVAS") return;
   if (mouseX < 0 || mouseX > W || mouseY < 0 || mouseY > H) return;
   for (let i = 0; i < 36; i++) flies.push(new Fly(mouseX, mouseY, random(0, 0.4), true));
   if (flies.length > MAX_FLIES) flies.splice(0, flies.length - MAX_FLIES);
+  try { Ambient.start(); Ambient.sparkle(mouseX / W); } catch (err) { console.warn(err); }
 }
 
 function keyPressed() {
@@ -324,7 +327,11 @@ function toggleRecord() {
   const tag = document.getElementById("rec");
   if (recorder) { recorder.stop(); return; }
   const stream = document.querySelector("canvas").captureStream(60);
-  const types = ["video/mp4;codecs=avc1", "video/webm;codecs=vp9", "video/webm"];
+  const audio = Ambient.stream();
+  if (audio) audio.getAudioTracks().forEach(tr => stream.addTrack(tr));
+  const types = audio
+    ? ["video/mp4;codecs=avc1,mp4a.40.2", "video/webm;codecs=vp9,opus", "video/webm"]
+    : ["video/mp4;codecs=avc1", "video/webm;codecs=vp9", "video/webm"];
   const mimeType = types.find(m => MediaRecorder.isTypeSupported(m)) || "";
   recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 25_000_000 });
   chunks = [];
